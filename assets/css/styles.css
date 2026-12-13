@@ -3000,3 +3000,26 @@ body.home .ccard__media img { aspect-ratio: 4/5; object-fit: cover; }
 .grid--3 .card__body .link-arrow { margin-bottom: clamp(2.4rem, 5vw, 4rem); }
 .grid--3 .card__body h3, .grid--3 .card__body p { margin-bottom: 0; }
 @media (max-width: 420px) { .grid--3 .card__body p { display: block; font-size: 0.76rem; line-height: 1.5; } }
+
+/* ==========================================================================
+   Mobile fixes — no sideways scroll, nothing covering content
+   ========================================================================== */
+html, body { overflow-x: clip; }                       /* safety net: nothing may widen the page */
+.product-top { grid-template-columns: minmax(0, 1fr); } /* thumbnails scroll inside, never stretch the column */
+.product-top > * { min-width: 0; }
+@media (min-width: 940px) { .product-top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+.map-embed--live { padding: 0; overflow: hidden; aspect-ratio: auto; display: block; }
+.map-embed--live iframe { display: block; width: 100%; height: clamp(260px, 40vw, 380px); border: 0; }
+
+@media (max-width: 767px) {
+  /* the three-line announcement bar collided with the floating header */
+  :root { --topbar-h: 0px; }
+  .topbar { display: none; }
+  /* the bottom Call / WhatsApp bar already covers WhatsApp; the floating button sat on top of text */
+  .fab-whatsapp { display: none; }
+  /* keep the last content clear of the bottom bar, incl. the iPhone home indicator */
+  .mobile-bar { padding-bottom: env(safe-area-inset-bottom); }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  /* product stage narrower so its slanted outline stays on screen */
+  .gallery { --stage-w: min(86%, 470px); }
+}
