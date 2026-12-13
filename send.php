@@ -7,8 +7,9 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
-const MAIL_TO   = 'info@pinkridges.com';
-const MAIL_FROM = 'info@pinkridges.com';      // same mailbox as MAIL_TO: only one to create
+const MAIL_TO   = 'shoibsheikh72@gmail.com';   // where quote requests are delivered
+const MAIL_FROM = 'info@pinkridges.com';      // must be a mailbox on the site's own domain (Hostinger), or mail is rejected as spoofed;
+                                              // update it when the new domain is live
 const SITE_NAME = 'Pink Ridge';
 
 function fail(string $msg, int $code = 400): void {
